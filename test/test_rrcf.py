@@ -151,6 +151,28 @@ def test_insert_depth():
     min_depth = min(leaf.d for leaf in tree.leaves.values())
     assert min_depth >= 0
 
+def test_empty_tree_round_trip():
+    tree = rrcf.RCTree()
+    obj = json.loads(json.dumps(tree.to_dict()))
+    assert obj == {}
+    restored = rrcf.RCTree.from_dict(obj)
+    assert restored.root is None
+    assert restored.ndim is None
+    assert restored.leaves == {}
+    restored.insert_point([1., 2.], index=0)
+    restored.forget_point(0)
+    assert restored.to_dict() == {}
+
+def test_load_empty_tree():
+    tree = rrcf.RCTree()
+    tree.insert_point([1., 2.], index=0)
+    tree.load_dict({})
+    assert tree.root is None
+    assert tree.ndim is None
+    assert tree.leaves == {}
+    tree.insert_point([3.], index=1)
+    assert tree.ndim == 1
+
 def test_to_dict():
     tree = rrcf.RCTree()
     tree.insert_point([0., 0.], index=0)

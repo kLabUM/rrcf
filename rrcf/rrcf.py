@@ -719,6 +719,7 @@ class RCTree:
         --------
         obj: dict
              Nested dictionary representing all nodes in the RCTree.
+             An empty tree is represented by an empty dictionary.
 
         Example:
         --------
@@ -735,6 +736,8 @@ class RCTree:
         >>> with open('tree.json', 'w') as outfile:
                 json.dump(obj, outfile)
         """
+        if self.root is None:
+            return {}
         # Create empty dict
         obj = {}
         # Create dict to keep track of duplicates
@@ -789,6 +792,7 @@ class RCTree:
         -----------
         obj: dict
              Nested dictionary representing all nodes in the RCTree.
+             Use an empty dictionary for an empty tree.
 
         Example:
         --------
@@ -812,6 +816,11 @@ class RCTree:
         │       └──(0)
         └──(1)
         """
+        if obj == {}:
+            self.root = None
+            self.leaves = {}
+            self.ndim = None
+            return
         # Create anchor node
         anchor = Branch(q=None, p=None)
         # Create dictionary for restoring duplicates
@@ -868,6 +877,7 @@ class RCTree:
         -----------
         obj: dict
              Nested dictionary representing all nodes in the RCTree.
+             Use an empty dictionary for an empty tree.
 
         Returns:
         --------
